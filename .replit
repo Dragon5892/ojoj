@@ -2,7 +2,7 @@ modules = ["python-3.12", "nix"]
 
 [nix]
 channel = "stable-25_05"
-packages = ["file", "freetype", "lcms2", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "openjpeg", "tcl", "tesseract", "tk", "zlib"]
+packages = ["ffmpeg-full", "file", "freetype", "lcms2", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "openjpeg", "tcl", "tesseract", "tk", "zlib"]
 
 [deployment]
 run = ["gunicorn", "--bind=0.0.0.0:5000", "--workers=2", "--timeout=120", "--worker-connections=1000", "--max-requests=1000", "--max-requests-jitter=100", "app:app"]
@@ -39,3 +39,7 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 36855
+externalPort = 3000
