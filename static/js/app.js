@@ -1811,9 +1811,10 @@ async function handleFileUpload() {
         // التحقق من نوع الملف
         const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 
                              'video/mp4', 'video/avi', 'video/mov', 'application/pdf', 
-                             'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                             'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                             'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/mp4', 'audio/ogg', 'audio/flac', 'audio/webm'];
         if (!allowedTypes.includes(file.type)) {
-            showFileStatus('نوع الملف غير مدعوم. يرجى رفع صور، فيديوهات، أو ملفات PDF/Word', 'error');
+            showFileStatus('نوع الملف غير مدعوم. يرجى رفع صور، فيديوهات، ملفات صوتية، أو ملفات PDF/Word', 'error');
             fileInput.value = '';
             return;
         }
