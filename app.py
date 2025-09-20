@@ -54,7 +54,7 @@ app.config.update(
     SESSION_COOKIE_SECURE=os.environ.get('FLASK_ENV') == 'production',
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE='Lax',
-    MAX_CONTENT_LENGTH=100 * 1024 * 1024  # 100MB max file size
+    MAX_CONTENT_LENGTH=300 * 1024 * 1024  # 300MB max file size
 )
 
 # تمكين CORS for Replit environment - must allow all hosts for proxy to work
@@ -1444,9 +1444,9 @@ def upload_developer_file():
         if file_ext not in allowed_extensions:
             return {'success': False, 'error': f'نوع الملف غير مدعوم. الأنواع المدعومة: {", ".join(allowed_extensions)}'}
 
-        # التحقق من حجم الملف (الحد الأقصى 100MB)
-        if hasattr(file, 'content_length') and file.content_length > 100 * 1024 * 1024:
-            return {'success': False, 'error': 'حجم الملف كبير جداً. الحد الأقصى 100MB'}
+        # التحقق من حجم الملف (الحد الأقصى 300MB)
+        if hasattr(file, 'content_length') and file.content_length > 300 * 1024 * 1024:
+            return {'success': False, 'error': 'حجم الملف كبير جداً. الحد الأقصى 300MB'}
 
         # الحصول على البيانات
         grade_id = request.form.get('grade_id')

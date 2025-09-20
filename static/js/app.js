@@ -1819,9 +1819,9 @@ async function handleFileUpload() {
             return;
         }
 
-        // التحقق من حجم الملف (100MB حد أقصى)
-        if (file.size > 100 * 1024 * 1024) {
-            showFileStatus('حجم الملف كبير جداً. الحد الأقصى 100 ميجابايت', 'error');
+        // التحقق من حجم الملف (300MB حد أقصى)
+        if (file.size > 300 * 1024 * 1024) {
+            showFileStatus('حجم الملف كبير جداً. الحد الأقصى 300 ميجابايت', 'error');
             fileInput.value = '';
             return;
         }
